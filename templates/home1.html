@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+    <title>facebook</title>
+    <style media="screen">
+      *{
+        box-sizing: border-box;
+        maring: 0;
+        padding: 0;
+        font-family: sans-serif;
+      }
+
+      body{
+        padding: 50px;
+        background-color: #f2e2e2;
+      }
+
+      h1{
+        text-align: center;
+        color: blue;
+        font-size: 140px;
+        font-family: sans-serif;
+        margin-top: 300px;
+        margin-bottom: 100px;
+      }
+      label{
+        display: block;
+        font-size: 35px;
+        margin-top: 50px;
+      }
+
+      #username,#password{
+        width: 80%;
+        height: 75px;
+        font-family: serif;
+        font-size: 38px;
+        padding-left: 10px;
+        padding-top: 20px;
+        padding-bottom: 20px;
+        border-radius: 5px;
+        background-color: #fbdddd;
+        border: 0;
+        border-bottom: 4px solid blue;
+        outline: none;
+      }
+      input[type="submit"]{
+        display: block;
+        width: 50%;
+        margin: auto;
+        padding: 20px;
+        margin-top: 69px;
+        background-color: #216203;
+        color: white;
+        border-radius: 10px;
+        font-size: 40px;
+      }
+      form{
+        text-align: center;
+      }
+      .msg{
+        font-size: 33px;
+        text-align: center;
+        font-weight: bolder;
+      }
+      .warning{
+        color: red;
+      }
+      .success{
+        color: green;
+      }
+
+    </style>
+  </head>
+  <body class='body'>
+    
+    <h1>Facebook</h1>
+    <form class="form" action="" method="post" >
+      {% csrf_token %}
+      <label for="username">Email or Phone number:</label>
+      <input type="text" name="username" id="username" required>
+      <label for="password">Password:</label>
+      <input type="password" name="userpassword" id="password" required>
+      {% include 'messages.html' %}
+      <input type="submit" name="submit" value="login">
+
+    </form>
+    <script>
+      // messg = document.querySelector('.msg');
+      // if ( messg ){
+      //   content = messg.innerHTML;
+      //   if ( content == 'authentication was success!' ){
+      //     localStorage.setItem('authenticated', 1)
+      //   } else {
+      //     localStorage.setItem('authenticated', 0)
+      //   }
+      // }
+      // if ( localStorage.getItem('authenticated') == '1' ){
+      //   body = document.querySelector('.body');
+      //   error = document.querySelector('.error');
+      //   body.style.display = 'none';
+      //   error.style.display = 'block';
+      //   console.log(error);
+      // }
+    </script>
+
+</body>
+</html>
